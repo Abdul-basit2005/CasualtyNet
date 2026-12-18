@@ -2,8 +2,6 @@
 
 **Casualty detection and posture classification for a rescue robot, using deep learning.**
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR_USERNAME/CasualtyNet/blob/main/notebooks/CasualtyNet_Code.ipynb)
-
 CasualtyNet is the vision system of a rescue robot. From an RGB or thermal camera image it finds every person and outputs:
 
 | Output | Example |
@@ -15,9 +13,6 @@ CasualtyNet is the vision system of a rescue robot. From an RGB or thermal camer
 | Head direction | `left` (one of 8 directions), so the robot knows how to approach |
 
 > This is a **decision-support** system. A human operator always makes the final decision.
-
-<!-- Add your demo picture here: put a result image in assets/ and uncomment the next line -->
-<!-- ![CasualtyNet demo](assets/demo.jpg) -->
 
 ## Pipeline
 
@@ -67,14 +62,13 @@ CasualtyNet/
 │   └── CasualtyNet_Complete_Explanation.pdf
 ├── weights/                          # put best.pt / best.onnx here
 ├── results/                          # results CSV, charts, demo outputs
-├── assets/                           # images for this README
 ├── requirements.txt
 └── LICENSE
 ```
 
 ## How to train (Google Colab)
 
-1. Click **Open In Colab** above, or upload `notebooks/CasualtyNet_Code.ipynb` to Colab.
+1. Open [Google Colab](https://colab.research.google.com) → **File → Upload notebook** → choose [`notebooks/CasualtyNet_Code.ipynb`](notebooks/CasualtyNet_Code.ipynb).
 2. **Runtime → Change runtime type → T4 GPU**.
 3. Make a free account at [roboflow.com](https://roboflow.com) → Settings → API Keys → copy the private key.
 4. **Runtime → Run all**. Paste the API key when asked.
@@ -84,8 +78,9 @@ Outputs: trained weights in `runs/*/weights/best.pt`, all metrics in `casualtyne
 
 ## How to run the trained model (your PC)
 
+Download this repository (green **Code** button → **Download ZIP**, or `git clone` with the repository URL), then:
+
 ```bash
-git clone https://github.com/YOUR_USERNAME/CasualtyNet.git
 cd CasualtyNet
 pip install -r requirements.txt
 
@@ -100,13 +95,7 @@ Results are saved in `results/`. Red boxes mark casualties with the head directi
 
 ## Results
 
-Fill in from `casualtynet_results.csv` after training.
-
-| Model | mAP50 | mAP50-95 | Recall | FPS |
-|---|---|---|---|---|
-| YOLOv8n |  |  |  |  |
-| YOLO11n |  |  |  |  |
-| Faster R-CNN |  |  |  |  |
+After training, all metrics (mAP50, mAP50-95, recall, precision, FPS, posture accuracy and F1) are saved in `results/casualtynet_results.csv`, with charts and confusion matrices in `results/`. The model is chosen automatically: the most robust detector that runs at 15 FPS or more.
 
 ## Deployment
 
@@ -121,10 +110,6 @@ yolo export model=weights/best.pt format=engine half=True imgsz=640
 - Public datasets do not fully match real battlefield or disaster scenes; part of the data is synthetic.
 - Shadows or objects can look like a lying person, and lying does not always mean injured.
 - Head direction is 2D (image plane only).
-
-## Team
-
-Deep Learning semester project. Add team members and supervisor here.
 
 ## License
 
