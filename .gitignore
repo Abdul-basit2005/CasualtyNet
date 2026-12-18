@@ -1,0 +1,25 @@
+# datasets and training outputs (too big for GitHub)
+data/
+datasets/
+runs/
+coco/
+annotations/
+llvip_raw/
+*.zip
+
+# large model files (keep only the final best.pt / best.onnx in weights/)
+*.pt
+*.onnx
+*.engine
+!weights/best.pt
+!weights/best.onnx
+
+# results videos
+*.mp4
+*.avi
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
